@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto: Guardianes del Aire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos Generales con Temática Espacial */
+        body {
+            font-family: 'Titillium Web', sans-serif; /* Fuente futurista */
+            background-color: #0a0a23; /* Fondo de espacio profundo */
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png'); /* Textura de estrellas */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #e0e0e0; /* Texto de color blanco estelar */
+        }
+
+        /* Contenedor Principal - La Bitácora de la Nave */
+        .presentation-container {
+            width: 90%;
+            max-width: 1000px;
+            height: 90vh;
+            max-height: 600px;
+            background-color: rgba(28, 26, 58, 0.85); /* Panel semi-transparente */
+            border: 2px solid #00aaff; /* Borde de energía azul */
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 170, 255, 0.6); /* Resplandor de neón */
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(5px); /* Efecto de cristal esmerilado */
+        }
+
+        /* Estilo para cada Diapositiva - Pantalla Holográfica */
+        .slide {
+            display: none;
+            padding: 40px 50px;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Contenido de la Diapositiva */
+        .slide-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            gap: 30px;
+        }
+
+        .slide-text { flex-basis: 50%; text-align: left; }
+        .slide-image { flex-basis: 40%; }
+        .slide img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 10px;
+            border: 3px solid #007bff; /* Borde de pantalla */
+            padding: 4px;
+            background-color: #0a0a23;
+            box-shadow: 0 0 15px rgba(0,123,255,0.5);
+        }
+
+        /* Títulos y Texto con efecto Neón */
+        h1 {
+            color: #ffffff;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00aaff, 0 0 20px #00aaff;
+        }
+
+        h2 {
+            color: #00ffc3; /* Verde cian para subtítulos */
+            font-size: 1.8em;
+            border-bottom: 2px solid rgba(0, 255, 195, 0.4);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 8px rgba(0, 255, 195, 0.7);
+        }
+
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        ul { list-style-type: none; padding-left: 0; }
+        li::before {
+            content: '» '; /* Viñeta de estilo espacial */
+            color: #00ffc3;
+            padding-right: 10px;
+        }
+
+        /* Navegación - Controles de la Nave */
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background-color: transparent;
+            color: #00aaff;
+            border: 2px solid #00aaff;
+            padding: 10px 25px;
+            border-radius: 5px; /* Botones más angulares */
+            font-size: 1em;
+            font-family: 'Titillium Web', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-btn:hover {
+            background-color: #00aaff;
+            color: #0a0a23;
+            box-shadow: 0 0 15px #00aaff;
+            transform: translateY(-3px);
+        }
+        
+        /* Contador - Display de la Nave */
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(0, 170, 255, 0.2);
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            border: 1px solid #00aaff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <div class="slide-counter" id="counter">BITÁCORA 1 / 10</div>
+
+        <div class="slide active" id="slide1">
+            <h1 style="font-size: 3.5em;">Guardianes del Aire</h1>
+            <p style="font-size: 1.5em; color: #00ffc3;">Nuestra Misión Interplanetaria</p>
+            <br>
+            <p><strong>Tripulación:</strong> [Nombres de los 4 estudiantes]</p>
+            <p><strong>Nave Nodriza:</strong> [Nombre del Colegio]</p>
+            <p><strong>Misión: Feria de Ciencia y Tecnología 2025</strong></p>
+            <img src="https://i.imgur.com/E1xV0aI.png" alt="Nave espacial y planeta" style="max-width: 250px; margin-top: 20px; border: none; background: none; box-shadow: none;">
+        </div>
+
+        <div class="slide" id="slide2">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h2>Alerta Roja: Planeta en Peligro</h2>
+                    <p>Detectamos una amenaza para el Planeta Tierra: un exceso de gas $CO_2$ en su atmósfera que está alterando su clima. ¡Es una emergencia de nivel galáctico!</p>
+                    <p>Nuestra directiva principal es el <strong>ODS 13: Acción por el Clima</strong>. Como parte de la flota "11 colegios, 11 planetas", iniciamos nuestra misión de rescate.</p>
+                </div>
+                <div class="slide-image">
+                     <img src="https://i.imgur.com/r6s2s1V.png" alt="Planeta Tierra en peligro">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide3">
+             <h2>Coordenadas de la Misión</h2>
+             <p style="font-size: 1.8em; background-color: rgba(0,255,195,0.1); padding: 20px; border-radius: 10px; border-left: 5px solid #00ffc3; color: #fff;">
+                "¿Cómo podemos purificar la atmósfera de nuestra base (el aula) para ayudar a la misión planetaria?"
+            </p>
+            <p>Necesitábamos una solución de bio-ingeniería que pudiéramos implementar con nuestros propios recursos.</p>
+        </div>
+
+        <div class="slide" id="slide4">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h2>Tecnología Orgánica: El "Pulmón Verde"</h2>
+                    <p>Nuestros escáneres revelaron una tecnología natural avanzada: ¡las <strong>plantas</strong>! Son reactores biológicos que convierten el $CO_2$ en oxígeno puro.</p>
+                    <p>Nuestra solución: construir un <strong>"pulmón verde"</strong>, un sistema de soporte vital para el aula, usando contenedores de carga reutilizados (botellas de plástico).</p>
+                </div>
+                <div class="slide-image">
+                    <img src="https://i.imgur.com/K3GvVzT.jpeg" alt="Plantas en un laboratorio espacial">
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide" id="slide5">
+            <h2>Especialistas de la Tripulación</h2>
+            <p>Cada tripulante tenía una función crítica:</p>
+            <ul style="text-align: left; margin: 0 auto; width: 60%;">
+                <li><strong>Oficial Científico:</strong> Investigó la data sobre atmósferas y tecnología botánica.</li>
+                <li><strong>Ingeniero/a Jefe:</strong> Diseñó y supervisó la construcción del sistema de soporte vital.</li>
+                <li><strong>Analista de Datos:</strong> Registró el rendimiento y crecimiento de las unidades biológicas.</li>
+                <li><strong>Oficial de Comunicaciones:</strong> Preparó esta bitácora para reportar la misión.</li>
+            </ul>
+        </div>
+
+        <div class="slide" id="slide6">
+            <div class="slide-content">
+                <div class="slide-text">
+                    <h2>Fase 1: Escaneo de Datos</h2>
+                    <p>Analizamos el proceso de la <strong>fotosíntesis</strong>. Descubrimos que es un sistema de conversión de energía altamente eficiente.</p>
+                    <p>Identificamos las formas de vida botánicas más adecuadas para operar en condiciones de interior y con máxima capacidad de filtrado atmosférico.</p>
+                </div>
+                <div class="slide-image">
+                    <img src="https://i.imgur.com/7b7D8eP.jpeg" alt="Holograma de una planta">
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide7">
+            <div class="slide-content">
+                 <div class="slide-text">
+                    <h2>Fase 2: Protocolo de Construcción</h2>
+                    <p>¡Activamos la sala de ingeniería!</p>
+                    <p>Para ensamblar el "pulmón verde" utilizamos <strong>contenedores de polímeros reciclados</strong>. La reutilización de materiales es una directiva clave para misiones sostenibles y de largo alcance.</p>
+                    <p>El diseño fue <strong>creativo y viable</strong>, optimizando los recursos limitados de nuestra base.</p>
+                </div>
+                <div class="slide-image">
+                    <img src="https://i.imgur.com/g0tX8fV.jpeg" alt="Niños astronautas construyendo">
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide" id="slide8">
+             <div class="slide-content">
+                <div class="slide-text">
+                    <h2>Resultados de la Misión</h2>
+                    <p>¡La operación fue un éxito! Los indicadores de crecimiento de las unidades biológicas fueron positivos.</p>
+                    <p>Esta gráfica de datos muestra el incremento en biomasa durante 4 ciclos (semanas).</p>
+                    <p>La atmósfera de la base ahora es más estable y estéticamente superior.</p>
+                </div>
+                <div class="slide-image">
+                    <img src="https://i.imgur.com/b3w8K5s.jpeg" alt="Gráfico holográfico">
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide" id="slide9">
+            <h2>Bitácora Final del Capitán</h2>
+            <p>Hemos confirmado que no se requiere una flota estelar para iniciar una <strong>misión por el clima.</strong></p>
+            <p>Nuestro "pulmón verde" es una prueba de que la tecnología más simple, combinada con la voluntad de una tripulación, puede generar un gran impacto.</p>
+            <p style="font-weight: bold; color: #00ffc3; font-size: 1.2em;">Proteger nuestra base es el primer paso para proteger la galaxia.</p>
+        </div>
+        
+        <div class="slide" id="slide10">
+            <h1 style="text-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff;">Transmisión Finalizada</h1>
+            <p style="font-size: 1.5em;">Abriendo canal para preguntas...</p>
+            <img src="https://i.imgur.com/bJ8f1sK.png" alt="Astronauta saludando" style="max-width: 300px; margin-top: 20px; border: none; background: none; box-shadow: none;">
+        </div>
+
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn">&laquo; Anterior</button>
+            <button class="nav-btn" id="nextBtn">Siguiente &raquo;</button>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de la presentación (sin cambios)
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('counter');
+        
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+            counter.textContent = `BITÁCORA ${n + 1} / ${slides.length}`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
